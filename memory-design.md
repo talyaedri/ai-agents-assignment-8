@@ -20,3 +20,11 @@ The family comes from trusted runtime context. Conversation checkpoints use a co
 
 ## Rejected alternative
 A single rolling summary could conflate suggestions with dinners and leave stale allergy statements after a correction. Random IDs for rules would also make duplicate removal unreliable. Exact keys let the code update one fact and check the week without semantic search.
+
+## Revision after T4
+The first live run wrote the visiting sister's diet to four household keys. I kept the schema and added a check between interpretation and saving. When the message describes a visit, the code moves diet constraints into the current request and expands vegan restrictions into the catalog's four animal-product tags. This heuristic can misclassify a permanent diet change mentioned alongside a visit. A production version should ask which person each change applies to when the scope is ambiguous.
+
+A second issue was visible only in the conversation checkpoint. The model included “sister” among excluded ingredients, so the recipe tool declined to suggest anything despite a correct Store. I specified ingredient-only output and filtered visitor labels before applying the recipe rules.
+
+## Revision after T7
+A history question produced invented dinner entries in an early run, including an overwrite of March 1. I separated retrieval from extraction. Common standalone questions bypass the model, and every history, allergy or review plan has its writes removed before the save node. For mixed requests, a lookup takes precedence over recording new facts. A user can report a correction in a separate message.
