@@ -1,0 +1,6 @@
+.env*
+.ipynb_checkpoints/
+__pycache__/
+dinner-memory/
+*.zip
+AI_Agents_Homework_Dinner_Memory.pdf
